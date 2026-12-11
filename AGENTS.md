@@ -56,13 +56,11 @@ symfony php vendor/bin/phpstan analyse                  # level 7, config/+publi
 symfony php vendor/bin/twig-cs-fixer lint templates/
 ```
 
-Frontend/asset checks (Node-based, run via the `sumocoders/stylelint` and `sumocoders/standardjs` CI images, not
-composer):
-
-```
-stylelint .
-standard .
-```
+Frontend/asset checks have no local command: the project has no Node install. Stylelint and StandardJS run on commit
+through the Sumo CLI pre-commit hook (`sumo hooks:check`) and in the "code quality" stage of `.gitlab-ci.yml`, both
+with the `sumocoders/stylelint` and `sumocoders/standardjs` images. Check `.gitlab-ci.yml` to see which linters run
+and with which config (`.stylelintrc`, `.stylelintignore`, `.twig-cs-fixer.dist.php`, `phpcs.xml.dist`,
+`phpstan.dist.neon`, `mago.dist.toml`), and write code that follows those rules.
 
 Dependency checks:
 
