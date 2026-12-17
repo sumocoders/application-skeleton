@@ -91,11 +91,11 @@ class PostCreateProject
         if ($content !== false) {
             $content = preg_replace(
                 '/(paths:(\r\n|\r|\n) +- assets\/(\r\n|\r|\n))/',
-                '$1            - vendor/sumocoders/framework-core-bundle/assets-public/'
+                '$1        - vendor/sumocoders/framework-core-bundle/assets-public/'
                 . PHP_EOL
-                . '            - vendor/sumocoders/framework-core-bundle/assets/fonts/'
+                . '        - vendor/sumocoders/framework-core-bundle/assets/fonts/'
                 . PHP_EOL
-                . '            - vendor/twbs/bootstrap-icons/font/'
+                . '        - vendor/twbs/bootstrap-icons/font/'
                 . PHP_EOL,
                 $content,
             );
@@ -389,19 +389,23 @@ class PostCreateProject
             $content = str_replace(
                 [
                     '# failure_transport: failed',
-                    '            # async: \'%env(MESSENGER_TRANSPORT_DSN)%\'',
-                    '# failed: \'doctrine://default?queue_name=failed\'',
+                    '        # async: \'%env(MESSENGER_TRANSPORT_DSN)%\'',
+                    <<<'EOF'
+                                # failed:
+                                #     dsn: 'doctrine://default?queue_name=failed'
+                                #     sign: true
+                        EOF,
                     '# when@test:',
                 ],
                 [
                     'failure_transport: failed',
                     <<<'EOA'
-                                    async:
-                                        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
-                                        retry_strategy:
-                                            max_retries: 0
+                                async:
+                                    dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                                    retry_strategy:
+                                        max_retries: 0
                         EOA,
-                    'failed: \'doctrine://default?queue_name=failed\'',
+                    '        failed: \'doctrine://default?queue_name=failed\'',
                     <<<'EOR'
                         when@prod:
                             framework:

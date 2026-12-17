@@ -14,7 +14,7 @@
 
 
 # Capture command line args, or set defaults.
-BRANCH_NAME=${1:-master}
+BRANCH_NAME=${1:-$(git branch --show-current)}
 DEST_DIR=${2:-~/Sites/newapp}
 PACKAGE_NAME=sumocoders/application-skeleton
 
@@ -69,7 +69,7 @@ cat <<EOD > packages.json
 EOD
 
 # Execute the proper command.
-composer create-project --verbose --repository=./packages.json ${PACKAGE_NAME} "${DEST_DIR}" dev-${BRANCH_NAME} --ansi
+composer create-project --verbose --no-interaction --repository=./packages.json ${PACKAGE_NAME} "${DEST_DIR}" dev-${BRANCH_NAME} --ansi
 
 # Clean up after ourselves.
 rm -f packages.json
