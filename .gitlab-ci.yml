@@ -200,6 +200,8 @@ NPM packages - check for vulnerabilities:
   tags:
     - docker
   allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 PHP packages - composer audit:
   image: sumocoders/cli-tools-php85:latest
@@ -211,6 +213,8 @@ PHP packages - composer audit:
   tags:
     - docker
   allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 
 # Outdated packages Scanning section
@@ -224,6 +228,8 @@ NPM packages - check for outdated packages:
   tags:
     - docker
   allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 PHP packages - composer outdated:
   image: sumocoders/cli-tools-php85:latest
@@ -235,6 +241,8 @@ PHP packages - composer outdated:
   tags:
     - docker
   allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 
 # Test section
