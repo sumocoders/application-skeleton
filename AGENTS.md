@@ -71,6 +71,11 @@ symfony console importmap:audit
 symfony console importmap:outdated
 ```
 
+### Review risk
+
+Changes to `config/packages/security.yaml`, Doctrine migrations, or entities carrying `#[AuditTrail]`/`#[SensitiveData]`
+always need human review before merge. Changes limited to `templates/`, `tests/`, or docs are low risk.
+
 ## Architecture conventions
 
 Namespaces mirror the directory structure, and feature subdirectories go **inside** the layer directory, never the
