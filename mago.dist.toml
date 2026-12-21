@@ -115,7 +115,7 @@ reason = "Controllers must extend AbstractController and name should end with *C
 on = "App\\Controller\\**"
 target = "class"
 only-public-methods = ["__construct", "__invoke"]
-reason = "Controllers may only expose __invoke() as a public action: no additional public methods, no execute()/multi-action classes."
+reason = "Invokable controllers must be used: no additional public methods, no execute()/multi-action classes."
 
 [[guard.structural.rules]]
 on = "App\\Repository\\**"
