@@ -128,7 +128,6 @@ reason = "Repositories must extend ServiceEntityRepository."
 on = "App\\Command\\**"
 target = "class"
 must-be-named = "*Command"
-must-extend = "Symfony\\Component\\Console\\Command\\Command"
 must-use-attribute = "Symfony\\Component\\Console\\Attribute\\AsCommand"
 only-public-methods = ["__construct", "__invoke"]
 reason = "Commands must use #[AsCommand]. Invokable commands must be used: implement __invoke() with #[Argument]/#[Option] parameters."
