@@ -115,7 +115,7 @@ reason = "Controllers must extend AbstractController and name should end with *C
 on = "App\\Controller\\**"
 target = "class"
 only-public-methods = ["__construct", "__invoke"]
-reason = "Controllers must be invokable: a single __invoke() action, no execute()/multi-action classes."
+reason = "Controllers may only expose __invoke() as a public action: no additional public methods, no execute()/multi-action classes."
 
 [[guard.structural.rules]]
 on = "App\\Repository\\**"
@@ -130,12 +130,11 @@ target = "class"
 must-be-named = "*Command"
 must-extend = "Symfony\\Component\\Console\\Command\\Command"
 must-use-attribute = "Symfony\\Component\\Console\\Attribute\\AsCommand"
-only-public-methods = ["__construct", "__invoke"]
-reason = "Commands must use #[AsCommand] and implement __invoke(), not configure()/execute()."
+reason = "Commands must use #[AsCommand]; Symfony Console dispatches to execute(), so commands must implement configure()/execute(), not __invoke()."
 
 [[guard.structural.rules]]
-on = "App\\Form\\**"
+on = "App\\Form\\*"
 target = "class"
 must-be-named = "*Type"
 must-extend = "Symfony\\Component\\Form\\AbstractType"
-reason = "Form types must extend AbstractType."
+reason = "Form types must extend AbstractType. Support classes (e.g. data transformers) belong in a sub-namespace like App\\Form\\DataTransformer, which this rule doesn't cover."

@@ -93,7 +93,6 @@ Mago - guard:
   needs: [ "Install dependencies and build assets" ]
   tags:
     - docker
-  allow_failure: true
 
 PHP_CodeSniffer - check code styling:
   image: sumocoders/cli-tools-php85:latest

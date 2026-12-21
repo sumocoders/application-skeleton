@@ -83,7 +83,7 @@ reverse:
 
 ```
 src/Entity/Owner/Owner.php      → App\Entity\Owner\Owner      (correct)
-src/Controller/Owner/Add.php    → App\Controller\Owner\Add    (correct)
+src/Controller/Owner/AddController.php → App\Controller\Owner\AddController (correct)
 src/Owner/Entity/Owner.php      → App\Owner\Entity\Owner      (wrong: feature wraps layer)
 ```
 
