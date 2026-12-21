@@ -130,7 +130,8 @@ target = "class"
 must-be-named = "*Command"
 must-extend = "Symfony\\Component\\Console\\Command\\Command"
 must-use-attribute = "Symfony\\Component\\Console\\Attribute\\AsCommand"
-reason = "Commands must use #[AsCommand]; Symfony Console dispatches to execute(), so commands must implement configure()/execute(), not __invoke()."
+only-public-methods = ["__construct", "__invoke"]
+reason = "Commands must use #[AsCommand] and implement __invoke() with #[Argument]/#[Option] parameters (Symfony's invokable commands), not configure()/execute()."
 
 [[guard.structural.rules]]
 on = "App\\Form\\*"
