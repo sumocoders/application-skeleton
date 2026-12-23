@@ -110,3 +110,31 @@ target = "class"
 must-be-named = "*Controller"
 must-extend = "Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController"
 reason = "Controllers must extend AbstractController and name should end with *Controller."
+
+[[guard.structural.rules]]
+on = "App\\Controller\\**"
+target = "class"
+only-public-methods = ["__construct", "__invoke"]
+reason = "Invokable controllers must be used: no additional public methods, no execute()/multi-action classes."
+
+[[guard.structural.rules]]
+on = "App\\Repository\\**"
+target = "class"
+must-be-named = "*Repository"
+must-extend = "Doctrine\\Bundle\\DoctrineBundle\\Repository\\ServiceEntityRepository"
+reason = "Repositories must extend ServiceEntityRepository."
+
+[[guard.structural.rules]]
+on = "App\\Command\\**"
+target = "class"
+must-be-named = "*Command"
+must-use-attribute = "Symfony\\Component\\Console\\Attribute\\AsCommand"
+only-public-methods = ["__construct", "__invoke"]
+reason = "Commands must use #[AsCommand]. Invokable commands must be used: implement __invoke() with #[Argument]/#[Option] parameters."
+
+[[guard.structural.rules]]
+on = "App\\Form\\*"
+target = "class"
+must-be-named = "*Type"
+must-extend = "Symfony\\Component\\Form\\AbstractType"
+reason = "Form types must extend AbstractType. Support classes (e.g. data transformers) belong in a sub-namespace like App\\Form\\DataTransformer, which this rule doesn't cover."
